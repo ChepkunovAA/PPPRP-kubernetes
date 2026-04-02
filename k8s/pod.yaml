@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: log-app
+  labels:
+    app: log-app
+spec:
+  containers:
+  - name: app
+    image: log-app:latest
+    imagePullPolicy: IfNotPresent
+    envFrom:
+    - configMapRef:
+        name: app-config
+    volumeMounts:
+    - name: logs
+      mountPath: /app/logs
+  volumes:
+  - name: logs
+    emptyDir: {}
