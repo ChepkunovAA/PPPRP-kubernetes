@@ -30,7 +30,8 @@ def postLog():
 
 @app.route("/logs")
 def getLogs():
-    with open(LOG_FILE, "r") as f:
+    with open(LOG_FILE, "a+") as f:
+        f.seek(0)
         return f.read()
 
 app.run(host="0.0.0.0", port=APP_PORT)
